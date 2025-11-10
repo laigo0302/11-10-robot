@@ -1,0 +1,18 @@
+body { font-family: sans-serif; background-color: #f7f7f7; margin: 0; }
+h1, h2 { text-align: center; color: #333; }
+.container { display: flex; justify-content: center; gap: 20px; padding: 20px; }
+.left-panel, .right-panel { width: 520px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+#map-canvas { width: 480px; height: 360px; border: 1px solid #ccc; background: #111; display: block; margin: 0 auto 10px; }
+.map-toolbar { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+.map-toolbar button { padding: 6px 12px; border-radius: 6px; border: 1px solid #ccc; cursor: pointer; }
+#robot-status p { font-size: 16px; }
+.controls { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.controls button { width: 90px; height: 90px; font-size: 24px; cursor: pointer; border: 1px solid #ccc; border-radius: 8px; background: #fafafa; }
+.middle-row { display: flex; gap: 10px; }
+#stop { background-color: #e74c3c; color: white; }
+.conn { display: flex; align-items: center; gap: 10px; justify-content: center; }
+.conn input { width: 160px; }
+.sliders { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.sliders label { display: flex; align-items: center; gap: 10px; }
+
+

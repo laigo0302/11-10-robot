@@ -1,0 +1,53 @@
+ekf_filter_node:
+  ros__parameters:
+    frequency: 30.0  # 从50Hz降到30Hz，减少计算负担
+    sensor_timeout: 0.2  # 增加超时容忍度
+    two_d_mode: true
+
+    # 由 EKF 发布 odom->base_link（若改用底盘发布，请把 publish_tf 设为 false）
+    publish_tf: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+
+    # 轮式里程计（来自底盘节点的 /odom）
+    # 配置矩阵顺序:
+    # [x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az]
+    # 仅融合平面位置 x/y，由 IMU 的航向共同约束。
+    odom0: /odom
+    odom0_config: [true,  true,  false,
+                   false, false, false,
+                   true,  false, false,
+                   false, false, false,
+                   false, false, false]
+    odom0_differential: true
+    odom0_relative: false
+
+    # IMU：默认使用 Madgwick 滤波后的 /imu/data。
+    # 若禁用 Madgwick，请将本项改为 /imu/data_raw。
+    imu0: /imu/data
+    imu0_config:  [false, false, false,
+                   false, false, true,     # yaw
+                   false, false, false,
+                   false, false, true,     # yaw_rate
+                   false, false, false]
+    imu0_differential: false
+    # 关键：使用相对姿态（以首次 IMU 姿态为零点），
+    # 这样 EKF 发布的 odom->base_link 在启动时为单位四元数（yaw=0）。
+    imu0_relative: true
+    imu0_queue_size: 10
+    imu0_remove_gravitational_acceleration: true
+
+    # 初始航向偏置；如直线试验存在系统性偏差，可用标定脚本更新
+    imu0_yaw_offset:  -0.222158
+
+    # 诊断（关闭以减少终端输出）
+    print_diagnostics: false
+    debug: false
+    debug_out_file: /dev/null
+
+
+
+

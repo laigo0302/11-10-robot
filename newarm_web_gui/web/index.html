@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能医疗辅助机器人</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>智能医疗辅助机器人 控制面板</h1>
+            <div class="connection-status" id="connection-status">
+                <span class="status-light"></span>
+                <span id="status-text">未连接</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            
+            <div class="left-column">
+                
+                <div class="status-panel">
+                    <h2>机器人状态</h2>
+                    <div id="robot-status">
+                        <div class="status-item"><strong>X坐标:</strong> <span id="pos-x">0.00</span> m</div>
+                        <div class="status-item"><strong>Y坐标:</strong> <span id="pos-y">0.00</span> m</div>
+                        <div class="status-item"><strong>Yaw:</strong> <span id="yaw">0.0</span> rad</div>
+                        <div class="status-item"><strong>导航:</strong> <span id="nav-status">未导航</span></div>
+                        <div id="status-battery" class="status-item">
+                            <div class="battery-text">
+                                <strong>电量:</strong> <span id="battery-status">-- V (--%)</span>
+                            </div>
+                            <div class="battery-bar-wrapper">
+                                <div id="battery-bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>速度与遥操作</h3>
+                    
+                    <div class="speed-display">
+                        <span>线速度: <span id="lin-val">0.10</span> m/s</span>
+                        <span>角速度: <span id="ang-val">0.10</span> rad/s</span>
+                    </div>
+
+                    <div class="teleop-grid">
+                        <button id="btn-accel">加速</button>
+                        <button id="forward">↑</button>
+                        <button id="btn-decel">减速</button>
+                        
+                        <button id="left">←</button>
+                        <button id="stop">STOP</button>
+                        <button id="right">→</button>
+                        
+                        <div class="grid-placeholder"></div>
+                        <button id="backward">↓</button>
+                        <div class="grid-placeholder"></div>
+                    </div>
+
+                    <p>提示：支持键盘方向键与空格键急停。</p>
+                </div>
+
+                <div class="arm-actions-panel">
+                    <button id="btn-start-arm" class="action-btn">启动机械臂</button>
+                    <button id="btn-home-arm" class="action-btn secondary">回Home</button>
+                </div>
+
+                <div class="control-panel">
+                    <h2>关节控制</h2>
+                    <div id="joint-sliders"></div>
+                    <button id="send-trajectory-btn" class="action-btn">发送轨迹指令</button>
+                </div>
+
+                <div class="gripper-panel">
+                    <h2>夹爪控制</h2>
+                    <div class="gripper-controls">
+                        <button id="btn-grip-open" class="action-btn">张开夹爪</button>
+                        <button id="btn-grip-close" class="action-btn secondary">智能闭合</button>
+                    </div>
+                    <div class="gripper-status">
+                        <div>Position: <span id="grip-pos">—</span></div>
+                        <div>Load: <span id="grip-load">—</span></div>
+                        <div>OK: <span id="grip-ok">—</span></div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="middle-column">
+
+                <div class="nav-panel">
+                    <h2>导航地图</h2>
+                    <canvas id="map-canvas"></canvas>
+                    <div class="map-toolbar">
+                        <button id="btn-nav-goal">Nav2 Goal</button>
+                        <button id="btn-cancel-goal">取消</button>
+                        <button id="view-reset">重置视图</button>
+                    </div>
+                </div>
+
+                <div class="waypoint-panel">
+                    <h2>工作点与巡航</h2>
+                    <div id="waypoint-tools">
+                        <div class="wp-button-row">
+                            <button id="wp-add-current">从当前位姿添加</button>
+                            <button id="wp-add-pick">在地图添加</button>
+                            <button id="wp-export">导出JSON</button>
+                            <input id="wp-import-file" type="file" accept="application/json" title="导入JSON">
+                            <button id="wp-clear-all">清空</button>
+                        </div>
+                         <div class="wp-manual-row">
+                            <input id="wp-name" placeholder="名称" title="名称">
+                            <input id="wp-x" type="number" step="0.01" placeholder="X" title="X">
+                            <input id="wp-y" type="number" step="0.01" placeholder="Y" title="Y">
+                            <input id="wp-yaw" type="number" step="0.01" placeholder="Yaw(rad)" title="Yaw(rad)">
+                            <button id="wp-add-manual">手动添加</button>
+                        </div>
+                    </div>
+                    
+                    <ul id="waypoint-list" style="max-height:120px; overflow:auto; padding:6px; margin-top:8px"></ul> 
+
+                    <div id="patrol-panel" class="patrol-controls-grid">
+                        <div class="patrol-params">
+                            <label>距离(m)<input id="pat-dist" type="number" step="0.01" value="0.2"></label>
+                            <label>朝向(rad)<input id="pat-yaw" type="number" step="0.01" value="0.17"></label>
+                            <label>驻留(s)<input id="pat-dwell" type="number" step="0.1" value="1.0"></label>
+                            <label>超时(s)<input id="pat-timeout" type="number" step="1" value="120"></label>
+                            <label><input id="pat-ignore-yaw" type="checkbox">忽略朝向</label>
+                            <label><input id="pat-loop" type="checkbox">循环</label>
+                        </div>
+                        <div class="patrol-buttons">
+                            <button id="patrol-start">巡航开始</button>
+                            <button id="patrol-pause">暂停</button>
+                            <button id="patrol-resume">继续</button>
+                            <button id="patrol-stop">停止</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="right-column">
+                
+                <div class="camera-panel">
+                    <h2>深度摄像头画面</h2>
+                    <img id="camera-stream" src="" alt="等待视频流..." />
+                </div>
+
+                <div class="auto-target-panel">
+                    <h2>自动目标控制</h2>
+                    <div class="at-grid">
+                        <span>Target topic:</span> <span id="at-topic">/vision/target_pose_base</span>
+                        <span>Base frame:</span> <span id="at-base">base_link</span>
+                        <span>X: <span id="at-x">—</span></span>
+                        <span>Y: <span id="at-y">—</span></span>
+                        <span>Z: <span id="at-z">—</span></span>
+                    </div>
+                    <div class="at-controls">
+                        <label for="at-approach">Approach(m)</label>
+                        <input id="at-approach" type="number" min="0" max="0.3" step="0.01" value="0.25">
+                        <label for="at-speed">Speed</label>
+                        <input id="at-speed" type="number" min="0.05" max="1.0" step="0.05" value="0.2">
+                        <label for="at-two-stage">两段式</label>
+                        <input id="at-two-stage" type="checkbox">
+                    </div>
+                    <div class="at-buttons">
+                        <button id="btn-at-start" class="action-btn">开始</button>
+                        <button id="btn-at-home" class="action-btn secondary">回零</button>
+                    </div>
+                    <div id="at-status" style="margin-top:10px;color:#999;font-style:italic;">等待目标...</div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://static.robotwebtools.org/roslibjs/current/roslib.min.js" onerror="(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/roslib/build/roslib.min.js';document.head.appendChild(s);})();"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+

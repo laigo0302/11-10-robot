@@ -1,0 +1,20 @@
+# Controllers for demo (fake execution in RViz)
+# Used only by demo.launch.py with MoveItSimpleControllerManager
+
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+moveit_simple_controller_manager:
+  controller_names:
+    - joint_trajectory_controller
+
+# Map to the standard ros2_control JointTrajectoryController action interface
+joint_trajectory_controller:
+  action_ns: follow_joint_trajectory
+  type: FollowJointTrajectory
+  default: true
+  joints:
+    - _joint_1
+    - _joint_2
+    - _joint_3
+    - _joint_4
+    - _joint_5
+    - _joint_6

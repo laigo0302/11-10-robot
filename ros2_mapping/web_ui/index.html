@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>机器人控制界面</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>机器人远程控制台</h1>
+
+    <div class="container">
+        <div class="left-panel">
+            <h2>导航地图</h2>
+            <canvas id="map-canvas"></canvas>
+            <div class="map-toolbar">
+                <button id="btn-nav-goal">Nav2 Goal</button>
+                <button id="btn-cancel-goal">取消</button>
+                <button id="view-reset">重置视图</button>
+            </div>
+
+            <h2>机器人状态</h2>
+            <div id="robot-status">
+                <p><strong>X坐标:</strong> <span id="pos-x">0.00</span> m</p>
+                <p><strong>Y坐标:</strong> <span id="pos-y">0.00</span> m</p>
+                <p><strong>Yaw:</strong> <span id="yaw">0.0</span> rad</p>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <h2>连接状态</h2>
+            <div class="conn">
+                <span id="conn-status">未连接</span>
+            </div>
+
+            <h2>速度与遥操作</h2>
+            <div class="sliders">
+                <label>线速度 (m/s): <input id="lin" type="range" min="0" max="1.0" step="0.01" value="0.1"><span id="lin-val">0.10</span></label>
+                <label>角速度 (rad/s): <input id="ang" type="range" min="0" max="1.0" step="0.01" value="0.1"><span id="ang-val">0.10</span></label>
+            </div>
+
+            <div class="controls">
+                <button id="forward">↑</button>
+                <div class="middle-row">
+                    <button id="left">←</button>
+                    <button id="stop">STOP</button>
+                    <button id="right">→</button>
+                </div>
+                <button id="backward">↓</button>
+            </div>
+
+            <p>提示：支持键盘方向键与空格键急停。</p>
+
+            <h3>导航状态</h3>
+            <div id="nav-status">未导航</div>
+
+            <h3>电量</h3>
+            <div id="battery-status">-- V (--%)</div>
+
+            <h2>工作点与巡航</h2>
+            <div id="waypoint-tools">
+                <div>
+                    <button id="wp-add-current">从当前位姿添加</button>
+                    <button id="wp-add-pick">在地图添加</button>
+                </div>
+                <div style="margin-top:6px">
+                    名称 <input id="wp-name" placeholder="点名" style="width:80px">
+                    X <input id="wp-x" type="number" step="0.01" style="width:80px">
+                    Y <input id="wp-y" type="number" step="0.01" style="width:80px">
+                    Yaw(rad) <input id="wp-yaw" type="number" step="0.01" style="width:80px">
+                    <button id="wp-add-manual">手动添加</button>
+                </div>
+                <div style="margin-top:6px">
+                    <button id="wp-export">导出JSON</button>
+                    <input id="wp-import-file" type="file" accept="application/json">
+                    <button id="wp-clear-all">清空</button>
+                </div>
+            </div>
+            <ul id="waypoint-list" style="max-height:220px; overflow:auto; border:1px solid #ccc; padding:6px; margin-top:8px"></ul>
+
+            <div id="patrol-panel" style="margin-top:8px">
+                <div>
+                    距离阈值(m) <input id="pat-dist" type="number" step="0.01" value="0.2" style="width:70px">
+                    朝向阈值(rad) <input id="pat-yaw" type="number" step="0.01" value="0.17" style="width:70px">
+                    忽略朝向 <input id="pat-ignore-yaw" type="checkbox">
+                    驻留(s) <input id="pat-dwell" type="number" step="0.1" value="1.0" style="width:70px">
+                    超时(s) <input id="pat-timeout" type="number" step="1" value="120" style="width:70px">
+                    循环 <input id="pat-loop" type="checkbox">
+                </div>
+                <div style="margin-top:6px">
+                    <button id="patrol-start">巡航开始</button>
+                    <button id="patrol-pause">暂停</button>
+                    <button id="patrol-resume">继续</button>
+                    <button id="patrol-stop">停止</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- roslibjs 多CDN回退，避免某些网络环境无法加载 -->
+    <script src="https://cdn.jsdelivr.net/npm/roslib@1/build/roslib.min.js"></script>
+    <script src="https://unpkg.com/roslib/build/roslib.min.js"></script>
+    <script src="https://static.robotwebtools.org/roslibjs/current/roslib.min.js"></script>
+    <script src="main.js"></script>
+    
+</body>
+        </html>
+
+
+

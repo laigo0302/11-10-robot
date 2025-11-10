@@ -1,0 +1,5 @@
+<library path="newarm_hardware">
+  <class name="newarm_hardware/NewarmSystemHardware" type="newarm_hardware::NewarmSystemHardware" base_class_type="hardware_interface::SystemInterface">
+    <description>Newarm combined hardware interface</description>
+  </class>
+</library>

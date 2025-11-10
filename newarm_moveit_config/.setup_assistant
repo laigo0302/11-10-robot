@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: newarm_description
+    relative_path: urdf/newarm.urdf.xacro
+  srdf:
+    relative_path: config/newarm.srdf
+  package_settings:
+    author_name: ""
+    author_email: ""
+    generated_timestamp: 1756799615

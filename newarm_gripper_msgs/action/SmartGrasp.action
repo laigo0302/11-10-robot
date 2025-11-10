@@ -1,0 +1,13 @@
+# Goal: 客户端发送给服务器的目标
+# (可以留空，因为所有参数都在节点上配置，但我们添加一个超时)
+float32 timeout_sec  # 允许客户端指定本次抓取的最大超时时间
+---
+# Result: 服务器在动作完成后发回给客户端的结果
+bool success         # 抓取是否成功 (无论是抓到物体还是抓空)
+int32 final_position # 夹爪停止时的最终位置 (ticks)
+int32 final_load     # 夹爪停止时的最终负载
+string message       # 描述结果 (例如 "Grasped" 或 "Reached limit (empty)")
+---
+# Feedback: 服务器在动作执行期间连续发回的反馈
+int32 current_position # 夹爪的当前位置 (ticks)
+int32 current_load     # 夹爪的当前负载

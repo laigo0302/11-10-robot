@@ -1,0 +1,26 @@
+# Controllers mapping for real hardware (ros2_control)
+# MoveIt will use MoveItSimpleControllerManager to send FollowJointTrajectory goals
+
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+moveit_simple_controller_manager:
+  controller_names:
+    - joint_trajectory_controller
+
+  # Map to the standard ros2_control JointTrajectoryController action interface
+  joint_trajectory_controller:
+    action_ns: follow_joint_trajectory
+    type: FollowJointTrajectory
+    default: true
+    joints:
+      - _joint_1
+      - _joint_2
+      - _joint_3
+      - _joint_4
+      - _joint_5
+      - _joint_6
+
+trajectory_execution:
+  allowed_execution_duration_scaling: 3.0
+  allowed_goal_duration_margin: 5.0
+  allowed_start_tolerance: 0.01
+

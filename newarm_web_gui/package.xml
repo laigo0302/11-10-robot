@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>newarm_web_gui</name>
+  <version>0.0.1</version>
+  <description>Static web GUI for Newarm control and monitoring.</description>
+  <maintainer email="user@example.com">user</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- Runtime deps used by launch (not strictly required to build) -->
+  <exec_depend>rosbridge_server</exec_depend>
+  <exec_depend>web_video_server</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
+
+

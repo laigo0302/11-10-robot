@@ -1,0 +1,178 @@
+<?xml version="1.0"?>
+<robot name="niryo_one_with_car" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="$(find niryo_one_description)/urdf/bot.xacro" />
+
+    <link name="world" />
+    <xacro:arg name="prefix" default=""/>
+
+    <!-- Car base link -->
+    <link name="base_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5707 0 -1.5707" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/scout_mini_base_link.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5707 0 -1.5707" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/scout_mini_base_link.dae" />
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="60" />
+            <origin xyz="0.0 0.0 0.0" />
+            <inertia ixx="2.288641" ixy="0" ixz="0" iyy="5.103976" iyz="0" izz="3.431465" />
+        </inertial>
+    </link>
+
+    <!-- Connect car to world - raise car so wheels touch ground -->
+    <!-- Note: The actual positioning will be handled by TF transforms from scout_base_node -->
+    <joint name="world_to_car" type="fixed">
+        <parent link="world" />
+        <child link="base_link" />
+        <origin xyz="0 0 0.301" rpy="0 0 0" />
+    </joint>
+
+    <!-- Car wheels -->
+    <link name="front_right_wheel_link">
+        <inertial>
+            <mass value="3" />
+            <origin xyz="0 0 0" />
+            <inertia ixx="0.7171" ixy="0" ixz="0" iyy="0.7171" iyz="0" izz="0.1361" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="front_right_wheel" type="continuous">
+        <parent link="base_link"/>
+        <child link="front_right_wheel_link"/>
+        <origin xyz="0.231975 -0.208251 -0.101" rpy="1.57 0 0" />
+        <axis xyz="0 0 -1" rpy="0 0 0" />
+    </joint>
+
+    <link name="front_left_wheel_link">
+        <inertial>
+            <mass value="3" />
+            <origin xyz="0 0 0" />
+            <inertia ixx="0.7171" ixy="0" ixz="0" iyy="0.7171" iyz="0" izz="0.1361" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="front_left_wheel" type="continuous">
+        <parent link="base_link"/>
+        <child link="front_left_wheel_link"/>
+        <origin xyz="0.231975 0.208251 -0.101" rpy="-1.57 0 0" />
+        <axis xyz="0 0 -1" rpy="0 0 0" />
+    </joint>
+
+    <link name="rear_left_wheel_link">
+        <inertial>
+            <mass value="3" />
+            <origin xyz="0 0 0" />
+            <inertia ixx="0.7171" ixy="0" ixz="0" iyy="0.7171" iyz="0" izz="0.1361" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="rear_left_wheel" type="continuous">
+        <parent link="base_link"/>
+        <child link="rear_left_wheel_link"/>
+        <origin xyz="-0.231975 0.208251 -0.101" rpy="-1.57 0 0" />
+        <axis xyz="0 0 -1" rpy="0 0 0" />
+    </joint>
+
+    <link name="rear_right_wheel_link">
+        <inertial>
+            <mass value="3" />
+            <origin xyz="0 0 0" />
+            <inertia ixx="0.7171" ixy="0" ixz="0" iyy="0.7171" iyz="0" izz="0.1361" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="rear_right_wheel" type="continuous">
+        <parent link="base_link"/>
+        <child link="rear_right_wheel_link"/>
+        <origin xyz="-0.231975 -0.208251 -0.101" rpy="1.57 0 0" />
+        <axis xyz="0 0 -1" rpy="0 0 0" />
+    </joint>
+
+    <!-- DiJia base platform link -->
+    <link name="dijia_base_link">
+        <inertial>
+            <mass value="5" />
+            <origin xyz="0 0 0" />
+            <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/DiJia.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description/meshes/v2/collada/car/DiJia.dae" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Mount DiJia base on top of car -->
+    <joint name="car_to_dijia" type="fixed">
+        <parent link="base_link"/>
+        <child link="dijia_base_link"/>
+        <origin xyz="-0.175 -0.135 0.07" rpy="0 0 0" />
+    </joint>
+
+    <!-- Mount robot arm on DiJia base -->
+    <xacro:bot parent="dijia_base_link" prefix="$(arg prefix)" name="niryo_one">
+        <origin xyz="0.175 0.135 0.41" rpy="0 0 0" />
+    </xacro:bot>
+</robot>

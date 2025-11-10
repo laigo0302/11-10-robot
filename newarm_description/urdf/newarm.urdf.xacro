@@ -1,0 +1,303 @@
+<?xml version="1.0"?>
+<robot name="newarm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- Import niryo_one base robot -->
+    <xacro:include filename="$(find niryo_one_description1)/urdf/bot.xacro" />
+
+    <!-- Add ROS 2 Control system for newarm only -->
+    <ros2_control name="newarm_system" type="system">
+        <hardware>
+            <plugin>newarm_hardware/NewarmSystemHardware</plugin>
+            <param name="can_interface">can1</param>
+            <param name="can_bitrate">500000</param>
+            <param name="dynamixel_port">/dev/ttyUSB0</param>
+            <param name="dynamixel_baudrate">115200</param>
+            <!-- Motion config -->
+            <param name="pulses_per_rad">509.295817894</param> <!-- 200 * 16 / (2*pi) -->
+            <!-- 步进电机运动参数优化：彻底消除低速抖动 -->
+            <param name="min_start_rpm">300.0</param> <!-- 提高最小RPM，避开微步抖动区 -->
+            <param name="max_rpm">2000.0</param> <!-- 提高上限，配合规划加速 -->
+            <param name="stepper_accel">50</param> <!-- 使用最大加速度，确保快速响应 -->
+            <!-- 使用轨迹指令速度计算步进转速以实现匀速 -->
+            <param name="stepper_speed_from_cmd">true</param>
+            <param name="stepper_simple_mode">true</param>
+            <!-- Enable absolute position mode and synchronized start for smooth motion -->
+            <param name="stepper_absolute_mode">true</param>
+            <param name="stepper_sync_enabled">true</param>
+            <!-- Optional compatibility: invert raF for firmware variants (default: false) -->
+            <param name="invert_ra_flag">false</param>
+            <!-- Sync gating: 优化同步参数以平衡运动平滑性和响应性 -->
+            <param name="stepper_sync_min_period_ms">30</param>
+            <param name="stepper_sync_min_pulses">60</param>
+            <param name="stepper_sync_min_rad">0.01</param>
+            <param name="stepper_sync_max_period_ms">80</param>
+            <!-- NEW: 诊断开关：每个 write() 周期都强制同步（默认 false），用于定位分段同步引起的抖动 -->
+            <param name="stepper_sync_every_cycle">true</param>
+            <!-- NEW: 起步速度稳定化参数 - 消除启动爬升阶段 -->
+            <param name="startup_force_sync_ms">50</param> <!-- 减少强制同步时间 -->
+            <param name="startup_velocity_ramp_ms">30</param> <!-- 大幅缩短速度爬升时间 -->
+            <!-- NEW: RPM变化速率限制（RPM/s），用于抑制轻微抖动的输出二阶平滑 -->
+            <param name="rpm_slew_rate_limit">3000.0</param> <!-- 限制速度变化斜率，抑制转速抖动 -->
+            <!-- NEW: 绝对模式的最小指令脉冲变化阈值（小于该值不下发），抑制细碎追随抖动 -->
+            <param name="absolute_cmd_deadband_pulses">0</param>
+            <!-- NEW: 平滑减速参数 - 实现接近目标时的渐进式减速 -->
+            <param name="deceleration_distance_rad">0.8</param> <!-- 开始减速的距离（弧度），调整为约46度，配合S形曲线和自适应减速距离 -->
+            <param name="min_decel_speed_ratio">0.05</param> <!-- 最小减速比例（相对于最大速度），提高到5%，配合S形曲线实现更平滑停止 -->
+            <!-- Dynamixel motion profile (XL430 only); negative to ignore -->
+            <param name="dxl_profile_velocity_tick">-1</param>
+            <param name="dxl_profile_acceleration_tick">-1</param>
+            <!-- Joint mapping: 1-3 stepper via CAN, 4-6 dynamixel -->
+            <param name="joint_1_type">stepper</param>
+            <param name="joint_1_id">1</param>
+            <param name="joint_1_gear_ratio">6.0625</param>
+            <param name="joint_2_type">stepper</param>
+            <param name="joint_2_id">2</param>
+            <param name="joint_2_gear_ratio">22.1667</param>
+            <!-- 关节2专用参数：由于增加了五倍减速器，设置最大速度和加速度 -->
+            <param name="joint_2_max_rpm">4000.0</param> <!-- 关节2专用最大RPM，设置为最大值 -->
+            <param name="joint_2_stepper_accel">100</param> <!-- 关节2专用加速度，设置为最大值 -->
+            <param name="joint_3_type">stepper</param>
+            <param name="joint_3_id">3</param>
+            <param name="joint_3_gear_ratio">7.875</param>
+            <!-- 反转关节3方向 -->
+            <param name="joint_3_sign">-1</param>
+            <param name="joint_4_type">dynamixel</param>
+            <param name="joint_4_id">4</param>
+            <param name="joint_5_type">dynamixel</param>
+            <param name="joint_5_id">5</param>
+            <!-- 反转关节5方向 -->
+            <param name="joint_5_sign">-1</param>
+            <param name="joint_6_type">dynamixel</param>
+            <param name="joint_6_id">6</param>
+        </hardware>
+
+        <joint name="_joint_1">
+            <command_interface name="position"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="_joint_2">
+            <command_interface name="position"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="_joint_3">
+            <command_interface name="position"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="_joint_4">
+            <command_interface name="position"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="_joint_5">
+            <command_interface name="position"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="_joint_6">
+            <command_interface name="position"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+    </ros2_control>
+
+    <!-- 控制是否发布 world->base_link 静态TF（默认关闭，避免与 EKF 的 odom->base_link 冲突） -->
+    <xacro:arg name="use_world" default="false"/>
+    <xacro:arg name="prefix" default=""/>
+
+    <!-- 可选 world 链接与固定关节，仅在 use_world:=true 时启用 -->
+    <xacro:if value="$(arg use_world)">
+        <link name="world" />
+        <!-- Connect car to world - raise car so wheels touch ground -->
+        <joint name="world_to_car" type="fixed">
+            <parent link="world" />
+            <child link="base_link" />
+            <origin xyz="0 0 0.301" rpy="0 0 0" />
+        </joint>
+    </xacro:if>
+
+    <!-- Car base link (Scout Mini) -->
+    <link name="base_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5707 0 -1.5707" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/scout_mini_base_link.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5707 0 -1.5707" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/scout_mini_base_link.dae" />
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="60" />
+            <origin xyz="0.0 0.0 0.0" />
+            <inertia ixx="2.288641" ixy="0" ixz="0" iyy="5.103976" iyz="0" izz="3.431465" />
+        </inertial>
+    </link>
+
+    <!-- Car wheels -->
+    <link name="front_right_wheel_link">
+        <inertial>
+            <mass value="3" />
+            <origin xyz="0 0 0" />
+            <inertia ixx="0.7171" ixy="0" ixz="0" iyy="0.7171" iyz="0" izz="0.1361" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="front_right_wheel" type="continuous">
+        <parent link="base_link"/>
+        <child link="front_right_wheel_link"/>
+        <origin xyz="0.231975 -0.208251 -0.101" rpy="1.57 0 0" />
+        <axis xyz="0 0 -1" />
+    </joint>
+
+    <link name="front_left_wheel_link">
+        <inertial>
+            <mass value="3" />
+            <origin xyz="0 0 0" />
+            <inertia ixx="0.7171" ixy="0" ixz="0" iyy="0.7171" iyz="0" izz="0.1361" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="front_left_wheel" type="continuous">
+        <parent link="base_link"/>
+        <child link="front_left_wheel_link"/>
+        <origin xyz="0.231975 0.208251 -0.101" rpy="-1.57 0 0" />
+        <axis xyz="0 0 -1" />
+    </joint>
+
+    <link name="rear_left_wheel_link">
+        <inertial>
+            <mass value="3" />
+            <origin xyz="0 0 0" />
+            <inertia ixx="0.7171" ixy="0" ixz="0" iyy="0.7171" iyz="0" izz="0.1361" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="rear_left_wheel" type="continuous">
+        <parent link="base_link"/>
+        <child link="rear_left_wheel_link"/>
+        <origin xyz="-0.231975 0.208251 -0.101" rpy="-1.57 0 0" />
+        <axis xyz="0 0 -1" />
+    </joint>
+
+    <link name="rear_right_wheel_link">
+        <inertial>
+            <mass value="3" />
+            <origin xyz="0 0 0" />
+            <inertia ixx="0.7171" ixy="0" ixz="0" iyy="0.7171" iyz="0" izz="0.1361" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/wheel.dae" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="rear_right_wheel" type="continuous">
+        <parent link="base_link"/>
+        <child link="rear_right_wheel_link"/>
+        <origin xyz="-0.231975 -0.208251 -0.101" rpy="1.57 0 0" />
+        <axis xyz="0 0 -1" />
+    </joint>
+
+    <!-- DiJia base platform link -->
+    <link name="dijia_base_link">
+        <inertial>
+            <mass value="5" />
+            <origin xyz="0 0 0" />
+            <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/DiJia.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://niryo_one_description1/meshes/v2/collada/car/DiJia.dae" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Mount DiJia base on top of car -->
+    <joint name="car_to_dijia" type="fixed">
+        <parent link="base_link"/>
+        <child link="dijia_base_link"/>
+        <origin xyz="-0.175 -0.135 0.07" rpy="0 0 0" />
+    </joint>
+
+    <!-- Mount robot arm on DiJia base -->
+    <xacro:bot parent="dijia_base_link" prefix="$(arg prefix)" name="newarm">
+        <origin xyz="0.175 0.135 0.41" rpy="0 0 0" />
+    </xacro:bot>
+
+    <!-- Gemini Pro depth camera link mounted on forearm link (between joint 4 and 5) -->
+    <link name="camera_link_gemini" />
+    <joint name="camera_mount" type="fixed">
+        <!-- If the camera is actually on the hand link, change parent to _hand_link -->
+        <parent link="_forearm_link"/>
+        <child link="camera_link_gemini"/>
+        <!-- 最新测量值: X=0.0cm, Y=9.5cm, Z=24.5cm, RPY=0 -->
+        <!-- 单位转换: cm → m -->
+        <origin xyz="0.0 0.095 0.245" rpy="0.0 0.0 0.0" />
+    </joint>
+
+</robot>
+
+
+
+
+
+
+
+
+

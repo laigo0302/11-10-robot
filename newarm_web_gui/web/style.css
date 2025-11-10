@@ -1,0 +1,287 @@
+/* --- 优化的 style.css (深色指挥中心主题 | 3列 | 辉光按钮 | 横向工具栏) --- */
+
+/* 1. 全局与布局 */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #0a101f;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. 容器 */
+.container {
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    background: #0a101f;
+    padding: 10px;
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 3. 头部 */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #00bfff;
+    padding-bottom: 10px;
+    flex-shrink: 0;
+}
+
+h1 {
+    color: #00bfff;
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 15px;
+    background-color: #1a2035;
+}
+
+.status-light {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    margin-right: 8px;
+    background-color: #e74c3c;
+}
+
+.status-light.connected { background-color: #2ecc71; }
+.status-light.error { background-color: #f39c12; }
+
+/* 4. 主内容区 (3列) */
+.main-content {
+    display: flex;
+    flex-grow: 1;
+    margin-top: 0;
+    gap: 10px;
+    overflow: hidden;
+}
+
+.left-column, .middle-column, .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    padding: 5px;
+    /* Custom scrollbar for webkit browsers */
+    &::-webkit-scrollbar { width: 8px; }
+    &::-webkit-scrollbar-track { background: #1a2035; border-radius: 4px;}
+    &::-webkit-scrollbar-thumb { background: #555; border-radius: 4px;}
+    &::-webkit-scrollbar-thumb:hover { background: #777; }
+}
+
+
+.left-column { flex-basis: 30%; }
+.middle-column { flex-basis: 40%; }
+.right-column { flex-basis: 30%; }
+
+/* 6. 面板 */
+.nav-panel, .control-panel, .monitor-panel, .camera-panel, .gripper-panel, .auto-target-panel,
+.status-panel, .waypoint-panel, .arm-actions-panel {
+    padding: 12px;
+    border: 1px solid #007bff;
+    border-radius: 4px;
+    background-color: #1a2035;
+    flex-shrink: 0;
+}
+
+.arm-actions-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #00bfff;
+    font-size: 1.1em;
+    border-bottom: 1px solid #007bff;
+    padding-bottom: 6px;
+    margin-bottom: 15px;
+}
+h3 {
+    color: #c0c0c0;
+    font-size: 1.05em;
+    margin-bottom: 10px;
+}
+
+/* 7. 特定元素 */
+
+/* 机器人状态 */
+#robot-status { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 15px; }
+#robot-status .status-item { margin: 0; background: #0f1524; padding: 6px 10px; border-radius: 4px; font-size: 0.95em; border-left: 3px solid #00bfff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+#robot-status .status-item strong { color: #999; }
+#robot-status .status-item span { color: #e0e0e0; font-weight: bold; }
+
+/* 电池条 */
+#status-battery { align-items: stretch; flex-direction: column; gap: 6px; border-left-color: #2ecc71; padding-bottom: 8px; }
+#status-battery .battery-text { display: flex; justify-content: space-between; align-items: center; }
+#status-battery span { color: #2ecc71; }
+.battery-bar-wrapper { width: 100%; height: 8px; background-color: #111; border-radius: 4px; overflow: hidden; border: 1px solid #444; }
+#battery-bar-fill { width: 100%; height: 100%; background-color: #2ecc71; transition: width 0.5s ease, background-color 0.5s ease; }
+
+/* 地图/视频 */
+#map-canvas { width: 480px; height: 360px; background-color: #000; border: 1px solid #444; border-radius: 4px; display: block; margin: 0 auto; }
+.camera-panel img { width: auto; max-width: 100%; height: auto; background-color: #000; border-radius: 4px; border: 1px solid #444; }
+
+/* 全局辉光按钮 */
+.action-btn,
+.map-toolbar button,
+#waypoint-tools button,
+#waypoint-list li button,
+#patrol-panel button,
+.teleop-grid button
+{
+    background-color: rgba(0, 191, 255, 0.15); border: 1px solid #00bfff; color: #e0e0e0; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-size: 1em; transition: all 0.2s ease; box-shadow: 0 0 5px rgba(0, 191, 255, 0.5); width: 100%; box-sizing: border-box; margin: 2px 0; text-align: center;
+}
+.action-btn:hover,
+.map-toolbar button:hover,
+#waypoint-tools button:hover,
+#waypoint-list li button:hover,
+#patrol-panel button:hover,
+.teleop-grid button:hover
+{ background-color: rgba(0, 191, 255, 0.3); box-shadow: 0 0 15px rgba(0, 191, 255, 0.8); color: #fff; }
+
+.action-btn.secondary,
+.teleop-grid button#btn-accel
+{ background-color: rgba(46, 204, 113, 0.15); border-color: #2ecc71; color: #2ecc71; box-shadow: 0 0 5px rgba(46, 204, 113, 0.5); }
+.action-btn.secondary:hover,
+.teleop-grid button#btn-accel:hover
+{ background-color: rgba(46, 204, 113, 0.3); box-shadow: 0 0 15px rgba(46, 204, 113, 0.8); color: #2ecc71; }
+
+.teleop-grid button#btn-decel { background-color: rgba(243, 156, 18, 0.15); border-color: #f39c12; color: #f39c12; box-shadow: 0 0 5px rgba(243, 156, 18, 0.5); }
+.teleop-grid button#btn-decel:hover { background-color: rgba(243, 156, 18, 0.3); box-shadow: 0 0 15px rgba(243, 156, 18, 0.8); }
+.teleop-grid button#stop { background-color: rgba(231, 76, 60, 0.3); border-color: #e74c3c; box-shadow: 0 0 5px rgba(231, 76, 60, 0.5); }
+.teleop-grid button#stop:hover { background-color: rgba(231, 76, 60, 0.5); box-shadow: 0 0 15px rgba(231, 76, 60, 0.8); }
+
+
+.action-btn:disabled,
+.map-toolbar button:disabled,
+#waypoint-tools button:disabled,
+#waypoint-list li button:disabled,
+#patrol-panel button:disabled,
+.teleop-grid button:disabled
+{ background-color: rgba(100, 100, 100, 0.2); border-color: #555; color: #777; box-shadow: none; cursor: not-allowed; }
+
+/* 夹爪按钮 */
+.gripper-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.gripper-controls .action-btn { font-size: 14px; padding: 10px; }
+.gripper-status { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; background: #2c3e50; padding: 8px; border-radius: 4px; }
+
+/* 输入框 */
+input[type="text"], input[type="number"], input[type="file"] { background-color: #111; color: #e0e0e0; border: 1px solid #555; padding: 8px 10px; border-radius: 4px; box-sizing: border-box; transition: border-color 0.3s, box-shadow 0.3s; }
+input[type="text"]:focus, input[type="number"]:focus { border-color: #00bfff; box-shadow: 0 0 5px rgba(0, 191, 255, 0.5); outline: none; }
+input[type="checkbox"] { margin: 0 5px 0 10px; vertical-align: middle; transform: scale(1.2); accent-color: #00bfff; }
+input[type="file"] { padding: 4px; }
+
+/* 速度显示 */
+.speed-display { display: flex; justify-content: space-around; margin-bottom: 15px; font-size: 1.1em; background: #0f1524; padding: 8px; border-radius: 4px; }
+.speed-display span { color: #e0e0e0; }
+.speed-display span span { color: #2ecc71; font-weight: bold; min-width: 40px; display: inline-block; text-align: center; }
+
+/* 遥控网格 */
+.teleop-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 15px; }
+.teleop-grid button { padding: 15px 10px; font-size: 1.2em; min-height: 60px; }
+
+/* 关节滑块 */
+.joint-control { margin-bottom: 15px; display: grid; grid-template-columns: 80px 1fr 50px; align-items: center; gap: 10px; }
+.joint-control label { font-weight: bold; margin-bottom: 0; text-align: right; font-size: 0.9em; }
+.joint-control input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; background: #444; border-radius: 5px; outline: none; vertical-align: middle; margin-right: 0; }
+.joint-control input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; background: #007bff; border-radius: 50%; cursor: pointer; border: 2px solid #00bfff; }
+.joint-control input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; background: #007bff; border-radius: 50%; cursor: pointer; border: 2px solid #00bfff; }
+
+/* [MODIFIED] 工作点面板 (横向按钮) */
+#waypoint-tools { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;}
+
+/* [MODIFIED] Waypoint button row - use flex */
+.wp-button-row { display: flex; gap: 8px; }
+.wp-button-row button {
+    flex-grow: 1; /* Share space */
+    width: auto;
+    padding: 8px 12px;
+    font-size: 0.9em;
+    min-width: 80px;
+}
+.wp-button-row input[type="file"] {
+    flex-grow: 0; /* Don't grow */
+    width: auto;
+    max-width: 150px;
+    padding: 6px;
+    font-size: 0.9em;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background-color: rgba(0, 191, 255, 0.15);
+    color: #e0e0e0;
+    cursor: pointer;
+    line-height: normal; /* Better vertical alignment */
+}
+.wp-button-row input[type="file"]::file-selector-button { display: none; }
+
+/* [MODIFIED] Manual row - use flex */
+.wp-manual-row { display: flex; gap: 8px; align-items: center; }
+.wp-manual-row input { padding: 8px 6px; font-size: 0.9em; flex-grow: 1; min-width: 60px; }
+.wp-manual-row button { flex-grow: 0; width: auto; padding: 8px 12px; font-size: 0.9em; }
+
+
+#waypoint-list { border: 1px solid #007bff; background: #0f1524; }
+#waypoint-list li { background-color: #1a2035; padding: 8px; margin-bottom: 5px; border-radius: 4px; border-left: 3px solid #00bfff; }
+#waypoint-list li div:first-child { font-weight: bold; margin-bottom: 8px; }
+#waypoint-list li div:last-child { display: flex; gap: 6px; }
+#waypoint-list li button { font-size: 0.9em; padding: 6px 10px; width: auto; flex-grow: 1; }
+
+/* [MODIFIED] 巡航面板 (横向按钮) */
+#patrol-panel { margin-top: 10px; padding: 10px; }
+.patrol-controls-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.patrol-params { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px 10px; align-items: center; margin-bottom: 8px; }
+.patrol-params label { font-size: 0.9em; display: flex; align-items: center; white-space: nowrap; }
+.patrol-params input[type="number"] { width: 60px; margin-left: 5px; padding: 6px; }
+.patrol-params input[type="checkbox"] { margin: 0 5px; }
+
+/* [MODIFIED] Patrol buttons - use flex */
+.patrol-buttons { display: flex; gap: 8px; }
+.patrol-buttons button { width: auto; flex-grow: 1; font-size: 0.9em; padding: 8px 10px;}
+
+/* 自动目标面板 */
+.at-grid { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; background: #0f1524; padding: 8px; border-radius: 4px; margin-bottom: 10px; }
+.at-grid span:nth-child(odd) { font-weight: bold; color: #999; text-align: right; }
+.at-controls { display: grid; grid-template-columns: auto auto; gap: 8px; align-items: center; margin-bottom: 10px; }
+.at-controls label { font-size: 0.9em; color: #ccc; }
+.at-controls input[type="number"] { width: 80px; padding: 6px; }
+.at-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Scrollbar styling for Firefox */
+* { scrollbar-width: thin; scrollbar-color: #555 #1a2035; }
+
+/* [MODIFIED] Map toolbar buttons - use flex */
+.map-toolbar {
+    display: flex; /* Make buttons horizontal */
+    gap: 8px; /* Add space between buttons */
+    margin-top: 10px; /* Add some space above */
+    justify-content: center; /* Center the buttons */
+}
+.map-toolbar button {
+    width: auto; /* Allow natural width */
+    flex-grow: 1; /* Share space */
+    padding: 8px 12px; /* Adjust padding */
+    font-size: 0.95em;
+    min-width: 80px; /* Prevent buttons from becoming too small */
+}
+
